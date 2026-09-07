@@ -54,21 +54,25 @@ vehicle_age = st.number_input("Vehicle Age (Years)", min_value=0, max_value=30, 
 mileage = st.number_input("Mileage (kmpl or km/kg)", min_value=0.0, max_value=50.0, value=0.0)
 
 if st.button("Predict Price"):
-    input_df = pd.DataFrame({
-        'brand': [brand],
-        'model': [car_model],
-        'km_driven': [km_driven],
-        'fuel_type': [fuel_type],
-        'transmission_type': [transmission_type],
-        'seller_type': [seller_type],
-        'engine': [engine],
-        'max_power': [max_power],
-        'seats': [seats],
-        'vehicle_age': [vehicle_age],
-        'mileage': [mileage]
-    })    
-    try:
-        prediction = pipeline.predict(input_df)[0]
-        st.success("### Estimated Resale Price 💵\n" f"**₹ {prediction:,.2f}**")
-    except Exception as e:
-        st.error(f"Oops!😮 Something went wrong while calculating the price. Please double-check your inputs and try again.😊")
+    if engine <= 0 or max_power <= 0 or mileage <= 0:
+        st.error("⚠️ Invalid Input: Please double-check your inputs for Engine displacement, Max Power, and Mileage.")
+    else:
+        input_df = pd.DataFrame({
+            'brand': [brand],
+            'model': [car_model],
+            'km_driven': [km_driven],
+            'fuel_type': [fuel_type],
+            'transmission_type': [transmission_type],
+            'seller_type': [seller_type],
+            'engine': [engine],
+            'max_power': [max_power],
+            'seats': [seats],
+            'vehicle_age': [vehicle_age],
+            'mileage': [mileage] 
+        }) 
+        
+        try:
+            prediction = pipeline.predict(input_df)[0]
+            st.success("### Estimated Resale Price 💵\n" f"**₹ {prediction:,.2f}**")
+        except Exception as e:
+            st.error(f"Oops!😮 Something went wrong while calculating the price. Please double-check your inputs and try again.😊")
